@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de Datos</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    /* Fondo degradado animado */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(270deg, #F8B195, #F67280, #C06C84, #6C5B7B, #355C7D);
+      background-size: 1000% 1000%;
+      animation: gradientShift 20s ease infinite;
+      margin: 0;
+      color: #355C7D;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h2 {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-size: 2rem;
+      color: #6C5B7B;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .container {
+      background: #ffffffdd; /* blanco semitransparente */
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(53, 92, 125, 0.3);
+      backdrop-filter: saturate(180%) blur(10px);
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    label, select, input {
+      display: block;
+      margin: 10px auto;
+      font-size: 1rem;
+      width: 80%;
+    }
+
+    select, input {
+      padding: 10px;
+      border: 2px solid #C06C84;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    select:focus, input:focus {
+      border-color: #355C7D;
+      box-shadow: 0 0 8px rgba(53, 92, 125, 0.5);
+    }
+
+    button {
+      background: #355C7D;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #6C5B7B;
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(108, 91, 123, 0.8);
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    h3 {
+      color: #355C7D;
+      font-size: 1.3rem;
+      margin-top: 20px;
+    }
+     .img-top-left {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        width: 220px;   /* 🔥 Un poquito más grande */
+        height: auto;
+    }
+      /* Imagen de la barra */
+    .navbar img {
+        width: 150px;       /* tamaño ajustable */
+        height: auto;
+        margin-right: 40px;
+    }
+
+    /* Enlaces */
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        margin-right: 20px;
+        font-size: 20px;
+        font-family: Arial, sans-serif;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .navbar a:hover {
+        color: #F8B195;
+    }
+
+    /* Para evitar que el contenido quede oculto debajo de la barra */
+    body {
+        padding-top: 110px;
+    }
+    .navbar {
+        width: 100%;
+        background: #6C5B7B;
+        padding: 15px 25px;
+        display: flex;
+        align-items: center;
+        position: fixed;        /* 🔥 La deja fija arriba */
+        top: 0;
+        left: 0;
+        z-index: 1000;          /* siempre por encima */
+        box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    }
+</style>
+
+<div class="navbar">
+    <img src="img3.jpg" alt="Logo">
+
+   <a href="inicio.html">INICIO</a>
+    <a href="empresa.html">Info de la Empresa</a>
+    <a href="info.html">Info de Reporte</a>
+
+</div>
+
+<body>
+
+  <div class="container">
+    <h2>Formulario de Datos</h2>
+
+    <label for="entidad">Selecciona una entidad:</label>
+    <select id="entidad" onchange="mostrarSeccion()">
+      <option value="">-- Selecciona --</option>
+      <option value="contenedor">Contenedor</option>
+      
+    </select>
+
+    <!-- Formulario Contenedor -->
+    <form id="contenedor" class="oculto" method="get" action="../BACK/reporte.php">
+      <h3>Contenedor</h3>
+      Fecha: <input type="date" name="fecha_contenedor"><br>
+      ID: <input type="text" name="id_contenedor"><br>
+      Ubicación: <input type="text" name="ubicacion"><br>
+      <button type="submit">Enviar formulario</button>
+    </form>
+
+    <!-- Formulario Sensor -->
+    <form id="sensor" class="oculto" method="get" action="../BACK/reporte.php">
+      <h3>Sensor</h3>
+      Fecha: <input type="date" name="fecha_sensor"><br>
+      ID: <input type="text" name="id_sensor"><br>
+      Nombre: <input type="text" name="nombre"><br>
+      Unidad de Medida: <input type="text" name="unidad"><br>
+      Valor: <input type="text" name="valor"><br>
+      <button type="submit">Enviar formulario</button>
+    </form>
+  </div>
+
+  <script>
+    function mostrarSeccion() {
+      // Oculta todas las secciones
+      document.getElementById("contenedor").classList.add("oculto");
+      document.getElementById("sensor").classList.add("oculto");
+
+      // Muestra solo el formulario seleccionado
+      const seleccion = document.getElementById("entidad").value;
+      if (seleccion) {
+        document.getElementById(seleccion).classList.remove("oculto");
+      }
+    }
+  </script>
+
+</body>
+</html>
